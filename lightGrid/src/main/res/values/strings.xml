@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+/*
+* Copyright (C) 2009 The Android Open Source Project
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*      http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="title">Light Grid</string>
+    <string name="serviceName">@string/title</string>
+	<string name="descriptionText">A grid of colored lights fades in and out.</string>
+    <string name="RandomizeWidgetLabel">Light Grid Randomize</string>
+	
+    <string name="PicDir">LightGridPics</string>
+    
+	<!-- Only strictly needed for the free versions, to display the Pro ad. -->
+    <string name="titlePro">Light Grid Pro</string>
+    <string name="PackageName">com.joko.lightgrid</string>
+    <string name="ProPackageName">com.joko.lightgridpro</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="buy_message">Buy Light Grid Pro</string>
+    <string name="information_about_message">Information about Light Grid</string>
+
+    <string name="ServiceName">com.joko.wp.service.MyService</string>
+    
+    <string name="WhatsNewVersion">25</string>
+    <string name="WhatsNew">8.0 Modern Android &amp; Reliability Updates\n\n- Updated compatibility for modern Android devices and edge-to-edge displays\n- Updated theme backup/restore and screenshot saving for modern Android storage\n- Fixed theme switching, OpenGL context handling, and Randomize screen readability\n- Added Privacy Policy link in Settings</string>
+    <string name="privacy_policy_url">https://joko-interactive.github.io/light-grid/privacy-policy.html</string>
+</resources>

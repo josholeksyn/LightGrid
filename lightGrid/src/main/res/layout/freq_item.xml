@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+	android:layout_width="fill_parent"
+	android:layout_height="wrap_content"
+	android:padding="10dp" xmlns:android="http://schemas.android.com/apk/res/android">
+	<LinearLayout
+		android:id="@+id/freq_color_holder"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginRight="6sp"
+		android:orientation="vertical"
+		android:layout_centerVertical="true"
+		android:padding="1px"
+		android:background="#fff">
+		<TextView
+			android:id="@+id/color_preference_widget"
+			android:layout_width="40dp"
+			android:layout_height="40dp"
+			android:layout_gravity="center_vertical"
+			android:focusable="false"
+			android:clickable="false" />
+	</LinearLayout>
+	<RelativeLayout
+		android:layout_width="fill_parent"
+		android:layout_height="wrap_content"
+		android:layout_centerVertical="true"
+		android:layout_marginLeft="5dp"
+		android:layout_toRightOf="@id/freq_color_holder">
+		<SeekBar
+			android:id="@+id/freq_seekbar"
+			android:layout_width="fill_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginBottom="3dp"
+			android:max="50">
+		</SeekBar>
+		<TextView
+			android:id="@+id/freq_slider_min"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_below="@+id/freq_seekbar"
+			android:text="Min"/>
+		<TextView
+			android:id="@+id/freq_slider_max"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_below="@+id/freq_seekbar"
+			android:layout_alignParentRight="true"
+			android:text="Max"/>
+	</RelativeLayout>
+</RelativeLayout>
+

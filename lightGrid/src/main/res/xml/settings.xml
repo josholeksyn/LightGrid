@@ -1,0 +1,952 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2009 The Android Open Source Project Licensed under the 
+	Apache License, Version 2.0 (the "License"); you may not use this file except 
+	in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 
+	Unless required by applicable law or agreed to in writing, software distributed 
+	under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES 
+	OR CONDITIONS OF ANY KIND, either express or implied. See the License for 
+	the specific language governing permissions and limitations under the License. -->
+	
+<PreferenceScreen
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:joko="http://schemas.android.com/apk/res-auto"
+	android:title="@string/settings_title">
+
+	<PreferenceCategory
+		android:title="General">
+		<PreferenceScreen
+			android:key="SHARED_PREFS_SCREEN_COLORS"
+			android:title="Color"
+			android:summary="Choose background and foreground colors">
+
+			<com.joko.wp.settings.ColorPreference
+				android:key="SHARED_PREFS_COLOR_BACK"
+				android:title="Background Color"
+				android:summary="The color between the shapes"
+				android:defaultValue="#000000"
+				joko:alwaysEnabled="true" />
+			<com.joko.wp.settings.ColorPreference
+				android:key="SHARED_PREFS_COLOR_1"
+				android:title="First Color"
+				android:defaultValue="#00ffff"
+				joko:alwaysEnabled="true" />
+
+			<com.joko.wp.settings.ColorPreference
+				android:key="SHARED_PREFS_COLOR_2"
+				android:title="Second Color"
+				android:defaultValue="-#00ff00"
+				joko:alwaysEnabled="false" />
+
+			<com.joko.wp.settings.ColorPreference
+				android:key="SHARED_PREFS_COLOR_3"
+				android:title="Third Color"
+				android:defaultValue="-#ff0000"
+				joko:alwaysEnabled="false" />
+
+			<com.joko.wp.settings.ColorPreference
+				android:key="SHARED_PREFS_COLOR_4"
+				android:title="Fourth Color"
+				android:defaultValue="-#ffff00"
+				joko:alwaysEnabled="false" />
+
+			<PreferenceCategory
+				android:title="Advanced">
+
+				<PreferenceScreen
+					android:key="SHARED_PREFS_SCREEN_COLOR_FREQ"
+					android:title="Color Frequencies"
+					android:summary="Change how often each color appears" />
+				<CheckBoxPreference
+					android:key="SHARED_PREFS_USE_BATTERY"
+					android:title="Sync To Battery"
+					android:summary="Use the colors above to indicate battery level"
+					android:defaultValue="false" />
+				<CheckBoxPreference
+					android:key="SHARED_PREFS_BATTERY_COLORS_STANDARD"
+					android:title="Standard Battery Colors"
+					android:summary="Use Green, Yellow, Orange, and Red for battery level colors"
+					android:defaultValue="true"
+					android:dependency="SHARED_PREFS_USE_BATTERY" />
+			</PreferenceCategory><!-- Advanced -->
+
+			<PreferenceCategory
+				android:key="SHARED_PREFS_CATEGORY_BACKGROUND_COLOR_OPTIONS"
+				android:title="Background Color Options">
+
+				<CheckBoxPreference
+					android:key="SHARED_PREFS_USE_BACKGROUND"
+					android:title="Use Background"
+					android:summary="Use the background color in the color cycle"
+					android:defaultValue="true" />
+				<CheckBoxPreference
+					android:key="SHARED_PREFS_FORCE_BACKGROUND"
+					android:title="Force Background"
+					android:summary="Always fade to the background before cycling to another color"
+					android:defaultValue="true"
+					android:dependency="SHARED_PREFS_USE_BACKGROUND" />
+
+			</PreferenceCategory><!-- back options -->
+		</PreferenceScreen><!-- colors -->
+		<PreferenceScreen
+			android:title="Shape"
+			android:summary="Change shapes and sizes">
+			<PreferenceCategory
+				android:title="Appearance">
+				
+				<PreferenceScreen android:title="Shape Type" android:key="PRO_SHARED_PREFS_SHAPE_TYPE" android:summary="(PRO) Select different shapes"/>
+
+				<!-- Seasonal -->
+				<PreferenceScreen
+					android:key="SHARED_PREFS_SCREEN_ICONS"
+					android:title="Holiday Icons"
+					android:summary="Spruce up your grid with holiday-inspired icons!">
+
+					<CheckBoxPreference
+						android:key="SHARED_PREFS_USE_ICONS"
+						android:title="Use Holiday Icons"
+						android:defaultValue="false" />
+
+					<ListPreference
+						android:key="SHARED_PREFS_ICON_GRID_TYPE"
+						android:title="Layout Type"
+						android:summary="Square or hexagonal layout"
+						android:dependency="SHARED_PREFS_USE_ICONS"
+						android:dialogTitle="Choose a layout"
+						android:entries="@array/iconGridNames"
+						android:entryValues="@array/iconGridValues"
+						android:defaultValue="0" />
+
+					<CheckBoxPreference
+						android:key="SHARED_PREFS_ICON_BACKGROUNDS"
+						android:title="Icon Backgrounds"
+						android:dependency="SHARED_PREFS_USE_ICONS"
+						android:summary="Light up the grid behind icons"
+						android:defaultValue="true" />
+
+					<PreferenceCategory
+						android:title="Icon Sets">
+						<PreferenceScreen
+							android:key="SHARED_PREFS_ICONS_AUTUMN"
+							android:title="Autumn Icons"
+							android:summary="Turkeys, leaves, etc.">
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_TURKEY_1"
+								android:title="Turkey 1"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_TURKEY_2"
+								android:title="Turkey 2"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_APPLE_1"
+								android:title="Apple"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_PUMPKIN_1"
+								android:title="Pumpkin"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_PILGRIM_1"
+								android:title="Pilgrim Hat"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_ACORN"
+								android:title="Acorn"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_LEAF_1"
+								android:title="Leaf 1 (Oak)"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_LEAF_2"
+								android:title="Leaf 2 (Oval)"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_LEAF_3"
+								android:title="Leaf 3 (Maple)"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_LEAF_4"
+								android:title="Leaf 4 (Canadian)"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+						</PreferenceScreen><!-- Autumn -->
+
+						<PreferenceScreen
+							android:key="SHARED_PREFS_ICONS_WINTER"
+							android:title="Winter Icons"
+							android:summary="Snowflakes, stars, etc.">
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_CANDY_CANE"
+								android:title="Candy Cane"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_ANGEL"
+								android:title="Angel"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_TREE_1"
+								android:title="Tree"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_STAR_1"
+								android:title="Star (4-pointed)"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_STAR_2"
+								android:title="Star (5-pointed)"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_STAR_3"
+								android:title="Star (6-pointed)"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_PRESENT_1"
+								android:title="Present"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_SNOWMAN_1"
+								android:title="Snowman"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_WREATH"
+								android:title="Wreath"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_SNOWFLAKE_1"
+								android:title="Snowflake 1"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_SNOWFLAKE_2"
+								android:title="Snowflake 2"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_SNOWFLAKE_3"
+								android:title="Snowflake 3"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_SNOWFLAKE_4"
+								android:title="Snowflake 4"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_SNOWFLAKE_5"
+								android:title="Snowflake 5"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_REINDEER"
+								android:title="Reindeer"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_ELF"
+								android:title="Elf"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_TRAIN"
+								android:title="Toy Train"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_GB_MAN"
+								android:title="Gingerbread Man"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_STOCKING"
+								android:title="Stocking"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_MITTEN"
+								android:title="Mitten"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_SANTA_HAT"
+								android:title="Santa's Hat"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+						</PreferenceScreen><!-- Winter -->
+
+						<PreferenceScreen
+							android:key="SHARED_PREFS_ICONS_NEW_YEARS"
+							android:title="New Year's Icons"
+							android:summary="New Year's Baby, etc...">
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_BABY"
+								android:title="New Year's Baby"
+								android:summary=""
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_LIPS"
+								android:title="Lips"
+								android:summary=""
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_FLASH"
+								android:title="Flash"
+								android:summary=""
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_MARTINI"
+								android:title="Martini Glass"
+								android:summary=""
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_CHAMPAIGN"
+								android:title="Champagne Glass"
+								android:summary=""
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_TOP_HAT"
+								android:title="Top Hat"
+								android:summary=""
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+						</PreferenceScreen><!-- New Year's -->
+
+						<PreferenceScreen
+							android:key="SHARED_PREFS_ICONS_VALENTINES"
+							android:title="Valentine's Day"
+							android:summary="Hearts, Teddy Bear, Rose, etc.">
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_HEART_1"
+								android:title="Heart"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_HEART_2"
+								android:title="Random Heart"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_RING"
+								android:title="Diamond Ring"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_TEDDY_BEAR"
+								android:title="Teddy Bear"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_ROSE"
+								android:title="Rose"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_LOVE"
+								android:title="LOVE"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_CHOC_KISS"
+								android:title="Chocolate Kiss"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_CHOC_BOX"
+								android:title="Box of Chocolates"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_LIPS"
+								android:title="Lips"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_CHAMPAIGN"
+								android:title="Champagne Glass"
+								android:summary=""
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+						</PreferenceScreen><!-- Valentine's -->
+
+						<PreferenceScreen
+							android:key="SHARED_PREFS_ICONS_PATRICKS"
+							android:title="St. Patrick's Day"
+							android:summary="Four Leaf Clover, Pot of Gold, etc.">
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_FOUR_LEAF_CLOVER"
+								android:title="Four Leaf Clover"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_POT_OF_GOLD"
+								android:title="Pot of Gold"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_RAINBOW"
+								android:title="Rainbow"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_SEVEN"
+								android:title="Lucky 7"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_HORSESHOE"
+								android:title="Horseshoe"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_LADYBUG"
+								android:title="Ladybug"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+						</PreferenceScreen><!-- St. Patrick's Day -->
+
+						<PreferenceScreen
+							android:key="SHARED_PREFS_ICONS_EASTER"
+							android:title="Spring and Easter"
+							android:summary="Bunnies, flowers, etc.">
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_EGG"
+								android:title="Egg"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_EGG_ZIG_ZAG"
+								android:title="Egg Zig-Zags"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_EGG_STRIPES"
+								android:title="Egg Stripes"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_EGG_SWOOP"
+								android:title="Egg Swoops"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_RABBIT_EARS"
+								android:title="Rabbit Ears"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_FLOPPY_EARS"
+								android:title="Floppy Rabbit Ears"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_BABY_BUNNY"
+								android:title="Baby Bunny"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_BASKET"
+								android:title="Basket"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_JELLY_BEAN"
+								android:title="Jelly Bean"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_GRASS"
+								android:title="Grass"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_SPRING_TREE"
+								android:title="Spring Tree"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_FLOWER_1"
+								android:title="Flower 1"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_FLOWER_2"
+								android:title="Flower 2"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+						</PreferenceScreen><!-- Spring -->
+
+						<PreferenceScreen
+							android:key="SHARED_PREFS_ICONS_SUMMER"
+							android:title="Summer"
+							android:summary="Beach stuff!">
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_SUN"
+								android:title="Sun"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_FLIP_FLOP"
+								android:title="Flip Flop"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_BEACH_BALL"
+								android:title="Beach Ball"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_PALM_TREE"
+								android:title="Palm Tree"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_SUNGLASSES"
+								android:title="Sunglasses"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+						</PreferenceScreen><!-- Summer -->
+
+						<PreferenceScreen
+							android:key="SHARED_PREFS_ICONS_FOOTBALL"
+							android:title="Football"
+							android:summary="Game on!">
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_FOOTBALL"
+								android:title="Football"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+								
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_ENDZONE"
+								android:title="Endzone"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+								
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_FOOTBALL_HELMET"
+								android:title="Football Helmet"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+								
+						</PreferenceScreen><!-- Football -->
+
+						<PreferenceScreen
+							android:key="SHARED_PREFS_ICONS_HALLOWEEN"
+							android:title="Halloween"
+							android:summary="Spooky!">
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_MOON"
+								android:title="Moon"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+								
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_BAT"
+								android:title="Bat"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+								
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_GHOST"
+								android:title="Ghost"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+								
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_CAT"
+								android:title="Cat"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+								
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_SKULL_BONES"
+								android:title="Skull and Crossbones"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+								
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_SPIDER"
+								android:title="Spider"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+								
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_TOMBSTONE"
+								android:title="Tombstone"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+								
+						</PreferenceScreen><!-- Halloween -->
+
+						<PreferenceScreen
+							android:key="SHARED_PREFS_ICONS_OTHER"
+							android:title="Other Icons"
+							android:summary="Some things just don't fit above...">
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_ANDY"
+								android:title="Andy (a robot friend)"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+
+							<CheckBoxPreference
+								android:key="SHARED_PREFS_ICON_ANDY_RANDOM"
+								android:title="Random Andy"
+								android:dependency="SHARED_PREFS_USE_ICONS"
+								android:defaultValue="false" />
+							<PreferenceCategory
+								android:title="Girly Stuff">
+								<CheckBoxPreference
+									android:key="SHARED_PREFS_ICON_STILETTO"
+									android:title="Stiletto"
+									android:dependency="SHARED_PREFS_USE_ICONS"
+									android:defaultValue="false" />
+	
+								<CheckBoxPreference
+									android:key="SHARED_PREFS_ICON_SANDAL"
+									android:title="Sandal"
+									android:dependency="SHARED_PREFS_USE_ICONS"
+									android:defaultValue="false" />
+	
+								<CheckBoxPreference
+									android:key="SHARED_PREFS_ICON_PURSE_A"
+									android:title="Purse A"
+									android:dependency="SHARED_PREFS_USE_ICONS"
+									android:defaultValue="false" />
+	
+								<CheckBoxPreference
+									android:key="SHARED_PREFS_ICON_PURSE_B"
+									android:title="Purse B"
+									android:dependency="SHARED_PREFS_USE_ICONS"
+									android:defaultValue="false" />
+							</PreferenceCategory>
+						</PreferenceScreen><!-- Other -->
+
+					</PreferenceCategory>
+
+				</PreferenceScreen><!-- Seasonal -->
+
+				<PreferenceScreen android:title="Outlines" android:key="PRO_SHARED_PREFS_OUTLINE_FREQUENCY" android:summary="(PRO) How many shapes use outlines"/>
+			</PreferenceCategory>
+
+			<PreferenceCategory
+				android:title="Size">
+				<com.joko.wp.lib.gl.SliderPreference
+					android:key="SHARED_PREFS_SHAPE_SIZE"
+					android:title="Shape Size"
+					android:summary="The size of a single shape"
+					android:dialogTitle="Shape Size"
+					android:defaultValue="20"
+					joko:minimum="0"
+					joko:maximum="100"
+					joko:labelSuffix="%" />
+
+				<com.joko.wp.lib.gl.SliderPreference
+					android:key="SHARED_PREFS_GAP_SIZE"
+					android:title="Gap Size"
+					android:summary="Space between shapes"
+					android:dialogTitle="Gap Size"
+					android:defaultValue="10"
+					joko:minimum="0"
+					joko:maximum="100"
+					joko:labelSuffix="%" />
+
+				<PreferenceScreen android:title="Vary Sizes" android:key="PRO_SHARED_PREFS_SIZE_PERC" android:summary="(PRO) Allow shapes to be randomly sized"/>
+
+			</PreferenceCategory>
+			<PreferenceCategory
+				android:title="Other">
+
+				<com.joko.wp.lib.gl.SliderPreference
+					android:key="SHARED_PREFS_SHIFT_AMOUNT"
+					android:title="Screen Shift"
+					android:summary="Home screen shift amount"
+					android:dialogTitle="Screen Shift"
+					android:defaultValue="2"
+					joko:minimum="0"
+					joko:maximum="5"
+					joko:labelSuffix=" shapes" />
+
+
+			</PreferenceCategory>
+
+		</PreferenceScreen>
+		<PreferenceScreen
+			android:title="Animation"
+			android:summary="Sliding and ripple effects">
+			<PreferenceCategory
+				android:title="Sliding">
+				<CheckBoxPreference
+					android:key="SHARED_PREFS_SLIDE_SHAPES"
+					android:title="Slide Shapes"
+					android:summary="Allow shapes to slide into empty neighbors."
+					android:defaultValue="true" />
+
+				<com.joko.wp.lib.gl.SliderPreference
+					android:key="SHARED_PREFS_SLIDE_FREQUENCY"
+					android:dependency="SHARED_PREFS_SLIDE_SHAPES"
+					android:title="Slide Frequency"
+					android:summary="How often shapes slide"
+					android:dialogTitle="Slide Frequency"
+					android:defaultValue="20"
+					joko:minimum="0"
+					joko:maximum="100"
+					joko:labelSuffix="%"
+					joko:label0="Low"
+					joko:label1="Med"
+					joko:label2="High" />
+
+				<com.joko.wp.lib.gl.SliderPreference
+					android:key="SHARED_PREFS_SLIDE_SPEED"
+					android:dependency="SHARED_PREFS_SLIDE_SHAPES"
+					android:title="Slide Speed"
+					android:summary="How fast shapes slide"
+					android:dialogTitle="Slide Speed"
+					android:defaultValue="70"
+					joko:minimum="0"
+					joko:maximum="100"
+					joko:labelSuffix="%"
+					joko:label0="Slow"
+					joko:label1="Med"
+					joko:label2="Fast" />
+			</PreferenceCategory>
+			<PreferenceCategory
+				android:title="Ripples">
+				
+				<PreferenceScreen android:title="Ripple Type" android:key="PRO_SHARED_PREFS_RIPPLE_TYPE" android:summary="(PRO) Choose a ripple type"/>
+				<PreferenceScreen android:title="Ripple Size" android:key="PRO_SHARED_PREFS_RIPPLE_SIZE" android:summary="(PRO) Size of a single ripple"/>
+
+			</PreferenceCategory>
+		</PreferenceScreen>
+		<PreferenceScreen
+			android:title="Touch"
+			android:summary="Change how touch affects the shapes">
+			<CheckBoxPreference
+				android:key="SHARED_PREFS_TOUCH_ENABLED"
+				android:title="Touch Enabled"
+				android:summary="Change shapes based on touch events"
+				android:defaultValue="true" />
+			<PreferenceCategory
+				android:title="Single Shape Options">
+				<CheckBoxPreference
+					android:key="SHARED_PREFS_TOUCH_LIGHT_UP"
+					android:dependency="SHARED_PREFS_TOUCH_ENABLED"
+					android:title="Brighten"
+					android:summary="Shapes light up on touch"
+					android:defaultValue="true" />
+				
+				<PreferenceScreen android:title="Shape Change Type" android:key="PRO_SHARED_PREFS_TOUCH_TYPE" android:summary="(PRO) How shapes change on touch"/>
+
+				<com.joko.wp.lib.gl.SliderPreference
+					android:key="SHARED_PREFS_TOUCH_EFFECT_TIME"
+					android:dependency="SHARED_PREFS_TOUCH_ENABLED"
+					android:title="Effect Time"
+					android:summary="How long the touch effect lasts"
+					android:dialogTitle="Effect Speed"
+					android:defaultValue="20"
+					joko:minimum="4"
+					joko:maximum="60"
+					joko:label0="Fast"
+					joko:label1="Med"
+					joko:label2="Slow" />
+			</PreferenceCategory>
+			<PreferenceCategory
+				android:title="Wave Options">
+				<CheckBoxPreference
+					android:key="SHARED_PREFS_TOUCH_WAVES_ENABLED"
+					android:title="Touch Waves"
+					android:dependency="SHARED_PREFS_TOUCH_ENABLED"
+					android:summary="Send out a wave on touch or drag"
+					android:defaultValue="true" />
+				<com.joko.wp.lib.gl.SliderPreference
+					android:key="SHARED_PREFS_TOUCH_RAIN_FREQ"
+					android:dependency="SHARED_PREFS_TOUCH_WAVES_ENABLED"
+					android:title="Raindrop Frequency"
+					android:summary="How often random raindrops fall"
+					android:dialogTitle="Raindrop Frequency"
+					android:defaultValue="0"
+					joko:minimum="0"
+					joko:maximum="100"
+					joko:label0="Seldom"
+					joko:label1="Average"
+					joko:label2="Lots"
+					joko:labelSuffix="%" />
+				
+				<PreferenceScreen android:title="Wave Speed" android:key="PRO_SHARED_PREFS_TOUCH_WAVE_SPEED" android:summary="(PRO) How fast the waves move"/>
+
+				<PreferenceScreen android:title="Wave Distance" android:key="PRO_SHARED_PREFS_TOUCH_WAVE_DISTANCE" android:summary="(PRO) How far the waves travel"/>
+				
+			</PreferenceCategory>
+		</PreferenceScreen>
+		<PreferenceScreen
+			android:title="Speed"
+			android:summary="Fading times and performance">
+			<PreferenceCategory
+				android:title="Fade Times">
+				<com.joko.wp.lib.gl.SliderPreference
+					android:key="SHARED_PREFS_FADE_SPEED"
+					android:title="Fade Speed"
+					android:summary="How fast colors change"
+					android:dialogTitle="Fade Speed"
+					android:defaultValue="75"
+					joko:minimum="0"
+					joko:maximum="100"
+					joko:label0="Slow"
+					joko:label1="Med"
+					joko:label2="Fast"
+					joko:labelSuffix="%" />
+
+				<com.joko.wp.lib.gl.SliderPreference
+					android:key="SHARED_PREFS_FADE_RANGE"
+					android:title="Fade Randomness"
+					android:summary="Randomness adds diversity"
+					android:dialogTitle="Fade Randomness"
+					android:defaultValue="50"
+					joko:minimum="0"
+					joko:maximum="100"
+					joko:label0="Low"
+					joko:label1="Med"
+					joko:label2="High"
+					joko:labelSuffix="%" />
+
+			</PreferenceCategory>
+		</PreferenceScreen>
+		
+		<PreferenceScreen
+			android:key="SHARED_PREFS_MANAGE_PROFILES_2"
+			android:title="Theme Manager"
+			android:summary="Save and load settings" />
+
+	</PreferenceCategory>
+
+
+
+	<PreferenceCategory android:title="More" android:key="More">
+		<PreferenceScreen android:title="Randomize" android:key="PRO_SHARED_PREFS_RANDOMIZE" android:summary="(PRO) Change it up!"/>
+
+		<PreferenceScreen
+			android:key="SHARED_PREFS_SCREEN_SHOT"
+			android:title="Screenshot"
+			android:summary="Take a screenshot of your wallpaper!" />
+		
+		<PreferenceScreen
+			android:key="SHARED_PREFS_BUY"
+			android:title="@string/buy_message"
+			android:summary="Unlock (PRO) features!" />
+		
+		<PreferenceScreen
+			android:key="SHARED_MORE_JOKO"
+			android:title="More Joko Apps"
+			android:summary="Check out more of our apps on the Play Store!" />
+		
+		<PreferenceScreen
+			android:key="SHARED_PREFS_RESET_DEFAULTS"
+			android:title="Reset to Defaults"
+			android:summary="Reset all settings" />
+		<PreferenceScreen
+			android:key="SHARED_PREFS_ABOUT"
+			android:title="About"
+			android:summary="@string/information_about_message" />
+		<PreferenceScreen
+			android:key="SHARED_PREFS_PRIVACY_POLICY"
+			android:title="Privacy Policy"
+			android:summary="View our privacy policy online" />
+	</PreferenceCategory>
+
+</PreferenceScreen>

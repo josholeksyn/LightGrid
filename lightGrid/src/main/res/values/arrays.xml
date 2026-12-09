@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="shapeNames">
+        <item>Triangles</item>
+        <item>Squares</item>
+        <item>Hexagons</item>
+        <item>Circles (Grid)</item>
+        <item>Circles (Hex)</item>
+        <item>Vertical Bars</item>
+        <item>Horizontal Bars</item>
+    </string-array>
+    <string-array name="shapeValues">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+    </string-array>
+    <string-array name="rippleNames">
+        <item>None</item>
+        <item>Wave</item>
+        <item>Circular</item>
+    </string-array>
+    <string-array name="rippleValues">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="iconGridNames">
+        <item>Square</item>
+        <item>Hexagonal</item>
+    </string-array>
+    <string-array name="iconGridValues">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="touchTypeNames">
+        <item>None</item>
+        <item>Horizontal Flip</item>
+        <item>Vertical Flip</item>
+        <item>Shrink &amp; Expand</item>
+    </string-array>
+    <string-array name="touchTypeValues">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="musicTypeNames">
+        <item>Pulse</item>
+        <item>Fade</item>
+        <item>Both</item>
+    </string-array>
+    <string-array name="musicTypeValues">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+</resources>

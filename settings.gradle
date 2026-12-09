@@ -1,0 +1,7 @@
+include ':lightGridLibJokoWpLibGL'
+project(':lightGridLibJokoWpLibGL').projectDir = new File(settingsDir, '../JokoWpLibGL')
+
+include ':lightGridLib'
+project(':lightGridLib').projectDir = new File(settingsDir, '../LightGridLib')
+
+include ':lightGrid'
