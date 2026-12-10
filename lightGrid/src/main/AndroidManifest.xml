@@ -30,7 +30,8 @@
 		android:name="com.joko.wp.settings.JokoLibApplication"
 		android:label="@string/title"
 		tools:replace="android:icon,android:name"
-		android:icon="@drawable/ic_launcher">
+		android:icon="@mipmap/ic_launcher"
+		android:roundIcon="@mipmap/ic_launcher_round">
 
 		<provider
 			android:name="androidx.core.content.FileProvider"
